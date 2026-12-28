@@ -9,6 +9,10 @@ import MyBooking from './pages/MyBooking'
 import HotelReg from './pages/HotelReg'
 import About from './pages/About'
 import Experience from './pages/Experience'
+import LayOut from './pages/HotelOwner/LayOut'
+import DashBoard from './pages/HotelOwner/DashBoard'
+import AddRoom from './pages/HotelOwner/AddRoom'
+import ListRoom from './pages/HotelOwner/ListRoom'
 
 function App() {
 
@@ -25,6 +29,11 @@ function App() {
           <Route path="/rooms" element={<AllRooms />} />
           <Route path="/rooms/:id" element={<RoomDetails />} />
           <Route path="/my-bookings" element={<MyBooking />} />
+          <Route path='/owner' element={<LayOut /> }>
+          <Route index element={<DashBoard />} />
+          <Route path='add-room' element={<AddRoom />} />
+          <Route path='list-room' element={<ListRoom />} />
+          </Route>
         </Routes>
       </div>
       <Footer />
