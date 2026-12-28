@@ -18,7 +18,13 @@ const FeatureDestination = () => {
           <HotelCard key={room._id} room={room} idx={idx} />
         ))}
       </div>
-      <button onClick={() => {navigate('/rooms'); scrollTo(0,0)}} className='my-16 px-4 py-2 rounded-md text-sm font-medium border border-gray-300  bg-white hover:bg-gray-50 transition-all cursor-pointer'>
+      <button
+        onClick={() => {
+          navigate("/rooms");
+          scrollTo(0, 0);
+        }}
+        className="my-16 px-4 py-2 rounded-md text-sm font-medium border border-gray-300  bg-white hover:bg-[#896c42] hover:text-white transition-all cursor-pointer"
+      >
         View All Destinations
       </button>
     </div>

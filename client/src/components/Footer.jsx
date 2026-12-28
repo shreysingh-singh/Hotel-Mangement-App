@@ -110,8 +110,8 @@ const Footer = () => {
 
               <button
                 type="submit"
-                className="bg-[#242424] text-white px-7 text-xs
-                tracking-widest hover:bg-[#555] transition-colors"
+                className="bg-[#a18455] text-white px-7 text-xs
+                tracking-widest hover:bg-[#896c42] transition-colors"
               >
                 GO
               </button>

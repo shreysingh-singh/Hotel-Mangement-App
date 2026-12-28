@@ -74,9 +74,10 @@ const NavBar = () => {
           </a>
         ))}
         <button
-          className={`border px-4 py-1 text-sm font-light rounded-full cursor-pointer ${isScrolled ? "text-black" : "text-white"} transition-all`}
+          onClick={() => navigate("/my-bookings")}
+          className={`border px-4 py-1 text-sm font-light rounded-full cursor-pointer hover:bg-primary hover:text-white  ${isScrolled ? "text-black" : "text-white"} transition-all`}
         >
-          Dashboard
+          My Bookings
         </button>
       </div>
 

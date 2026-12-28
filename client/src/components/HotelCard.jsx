@@ -43,7 +43,7 @@ function HotelCard({ room, idx }) {
             /night
           </p>
 
-          <span className="px-4 py-2 text-sm font-medium border border-gray-300 rounded hover:bg-gray-50 transition-all cursor-pointer">
+          <span className="px-4 py-2 text-sm font-medium border border-gray-300 rounded hover:bg-[#896c42] hover:text-white transition-all cursor-pointer">
             Book Now
           </span>
         </div>
