@@ -1,16 +1,18 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap');
+
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap');
 
-*{
-  font-family: Outfit;
+/* Global Styles */
+* {
+  font-family: 'Outfit', sans-serif;
 }
 
-@theme{
-  --color-primary: #2563EB;
-  --color-secondary: #fbbf24;
-
+.font-playfair {
+  font-family: 'Playfair', serif !important;
 }
 
-.font-playfair{
-  font-family: Playfair !important;
+body {
+  margin: 0;
+  padding: 0;
 }
