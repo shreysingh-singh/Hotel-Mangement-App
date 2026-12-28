@@ -4,7 +4,7 @@ import FeatureDestination from '../components/FeatureDestination'
 import ExclusiveOffers from '../components/ExclusiveOffers'
 import Testiminoal from '../components/Testiminoal'
 import NewsLetter from '../components/NewsLetter'
-import Footer from '../components/Footer'
+
 
 function Home() {
   return (
@@ -14,7 +14,7 @@ function Home() {
       <ExclusiveOffers />
       <Testiminoal />
       <NewsLetter />
-      <Footer />
+      
     </>
   )
 }
