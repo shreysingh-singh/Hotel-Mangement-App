@@ -230,7 +230,7 @@ const AllRooms = () => {
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <button className="bg-blue-600 text-white rounded-md px-4 py-2 cursor-pointer hover:bg-blue-800">Show more</button>
+        <button className="bg-primary text-white hover:bg-primary-dull rounded-md px-4 py-2 cursor-pointer hover:bg-blue-800">Show more</button>
       </div>
       ;
     </>

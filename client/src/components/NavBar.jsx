@@ -14,8 +14,8 @@ const NavBar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Hotel", path: "/rooms" },
-    { name: "Experience", path: "/" },
-    { name: "About", path: "/" },
+    { name: "Experience", path: "/experience" },
+    { name: "About", path: "/about" },
   ];
 
   const ref = React.useRef(null);
