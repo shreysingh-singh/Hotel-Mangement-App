@@ -7,7 +7,7 @@ const userSchema = mongoose.Schema({
     image: {type:String, required: true}, 
     role: {type:String, enum: ["user", "hotelOwner"],default: "user"}, 
     recentSearchCities: {type:String, required: true}, 
-});
+}, {timestamps: true});
 
 const UserModel = mongoose.model("User", userSchema);
 export default UserModel;  

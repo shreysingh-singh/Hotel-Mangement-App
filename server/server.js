@@ -4,14 +4,19 @@ import "dotenv/config"
 import connectDb from "./config/dbConfig.js";
 import { clerkMiddleware } from "@clerk/express";
 import clerkWebHook from "./Controller/clerkWeebHook.js";
+import userRoutes from "./routes/UserRoutes.js";
+import hotelRoutes from "./routes/HotelRoutes.js";
+import connectCloudinary from '../server/config/CloudinaryConfig.js'
+import RoomRoute from "./routes/RoomRoutes.js";
 
 
-
+//Config Connection
 connectDb();
+connectCloudinary();
+
+
 
 const app = express();
-
-
 
 
 // MiddleWares 
@@ -23,6 +28,9 @@ app.use(clerkMiddleware());
 
 //Api Controlas
 app.post("/api/v1/clerk", clerkWebHook);
+app.use("/api/v1/user", userRoutes);
+app.use("/api/v1/hotel", hotelRoutes);
+app.use("/api/v1/room", RoomRoute);
 
 //Health Check
 app.get("/health",(req, res) => {
