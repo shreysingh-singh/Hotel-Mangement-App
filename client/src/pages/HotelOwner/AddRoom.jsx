@@ -63,7 +63,7 @@ const AddRoom = () => {
             onChange={(e) => setInput({ ...images, roomType: e.target.value })}
             name=""
             id=""
-            className="border opacity-70 border-gray-300 mt-1 rounded p-2 w-full"
+            className="border opacity-70 border-gray-300 mt-1 rounded p-2  w-full"
           >
             <option value="">Select Room Type</option>
             <option value="Single Bed">Single Bed</option>
@@ -91,10 +91,10 @@ const AddRoom = () => {
 
       <div className="flex flex-col flex-wrap mt-1 text-gray-400 max-w-sm gap-3">
         {Object.keys(input.amenities).map((amenity, idx) => (
-          <label
+          <div
             key={idx}
-            htmlFor={`amenities${idx + 1}`}
-            className="flex items-center gap-2 cursor-pointer text-sm"
+            // htmlFor={`amenities${idx + 1}`}
+            // className="flex items-center gap-2 cursor-pointer text-sm"
           >
             <input
               type="checkbox"
@@ -106,16 +106,12 @@ const AddRoom = () => {
                   amenities: {
                     ...input.amenities,
                     [amenity]: !input.amenities[amenity],
-                  },
-                })
-              }
-              className="accent-[#a18455] w-4 h-4 cursor-pointer"
-            />
-
-            <span>{amenity}</span>
-          </label>
+                  }})}/>
+            <label htmlFor={`amenities${idx+1}`}>  {amenity}</label>
+          </div>
         ))}
       </div>
+      <button className='bg-primary hover:bg-primary-dull text-white px-8 py-2 rounded mt-8 cursor-pointer'>Add Room</button>
     </form>
   );
 }
