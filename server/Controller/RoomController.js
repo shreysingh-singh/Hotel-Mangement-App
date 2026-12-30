@@ -1,4 +1,3 @@
-import { EnterpriseConnectionTestRunOauthPayload } from "@clerk/express";
 import hotelModel from "../models/HotelModel.js";
 import RoomModel from "../models/RoomModel.js";
 import { v2 as cloudinary } from "cloudinary";
@@ -116,6 +115,55 @@ export const getOwnerRooms = async (req, res) => {
 
     } catch (error) {
         console.error("Get Owner Rooms Error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        });
+    }
+};
+
+// Toggle availability of a room
+export const toggleAvailability = async (req, res) => {
+    try {
+        const { roomId } = req.body;
+
+        // Find room
+        const roomData = await RoomModel.findById(roomId);
+
+        if (!roomData) {
+            return res.status(404).json({
+                success: false,
+                message: "Room not found"
+            });
+        }
+
+        // Verify hotel ownership
+        const hotelData = await hotelModel.findOne({
+            _id: roomData.hotel,
+            owner: req.auth.userId
+        });
+
+        if (!hotelData) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to update this room"
+            });
+        }
+
+        // Toggle availability
+        roomData.isAvailable = !roomData.isAvailable;
+
+        await roomData.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Room availability updated successfully",
+            isAvailable: roomData.isAvailable
+        });
+
+    } catch (error) {
+        console.error("Room Availability Error:", error.message);
 
         return res.status(500).json({
             success: false,

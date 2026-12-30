@@ -8,6 +8,7 @@ import userRoutes from "./routes/UserRoutes.js";
 import hotelRoutes from "./routes/HotelRoutes.js";
 import connectCloudinary from '../server/config/CloudinaryConfig.js'
 import RoomRoute from "./routes/RoomRoutes.js";
+import bookingRoutes from "./routes/BookingRoutes.js";
 
 
 //Config Connection
@@ -31,6 +32,7 @@ app.post("/api/v1/clerk", clerkWebHook);
 app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/hotel", hotelRoutes);
 app.use("/api/v1/room", RoomRoute);
+app.use("/api/v1/bookings", bookingRoutes);
 
 //Health Check
 app.get("/health",(req, res) => {
